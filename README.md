@@ -18,9 +18,8 @@ The features of the current version of the application consist of:
 1. Adding a new task
 2. Deleting a current task
 3. Modifying the details of a current task
-4. Sorting tasks by date (undoable)
-
-5. Sorting tasks by priority (undoable)
+4. Sorting tasks by date
+5. Sorting tasks by priority
 
 ## Installation
 1. Download **MySQL Installer**, setup and install **MySQL Server** and **MySQL Workbench** if you don't already have them, [here](https://dev.mysql.com/downloads/installer/) (you may prefer to choose full installation).
