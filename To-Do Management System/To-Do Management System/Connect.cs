@@ -1,11 +1,18 @@
 ﻿using System;
 using System.Collections.Generic;
 using System.Windows.Forms;
+using To_Do_Management_System.Entities;
+using To_Do_Management_System.Repositories;
+using To_Do_Management_System.Services;
+using To_Do_Management_System.Utilities;
 
 namespace To_Do_Management_System
 {
     public partial class Todo_App : Form
     {
+        private TaskRepository _taskRepository;
+        private AuthService _authService;
+
         public Todo_App()
         {
             InitializeComponent();
@@ -15,38 +22,62 @@ namespace To_Do_Management_System
 
         private void button2_Click(object sender, EventArgs e)
         {
-            bool connected = DbManager.SetConstr(textBox8.Text, textBox7.Text, textBox6.Text);
-            this.panel1.Visible = connected;
+
+            string connectionString = DbConnectionHelper.GetConnectionString(textBox8.Text, textBox7.Text, textBox6.Text);
+            var result = DbConnectionHelper.TestConnection(connectionString);
+
+            if (!result.connected)
+            {
+                MessageBox.Show("Something went wrong during database connection. Please check your information and try again\n\n" + result.message);
+                return;
+            }
+
+            UserRepository userRepository = new UserRepository(connectionString);
+            _taskRepository = new TaskRepository(connectionString);
+
+            _authService = new AuthService(userRepository, _taskRepository);
+
+            this.panel1.Visible = true;
         }
 
         private void loginbtn_Click_1(object sender, EventArgs e)
         {
-            if (textBox1.Text.Equals("") || textBox2.Text.Equals(""))
+            if (string.IsNullOrWhiteSpace(textBox1.Text) || string.IsNullOrEmpty(textBox2.Text))
             {
                 MessageBox.Show("Please provide all the required information");
                 return;
             }
 
-            List<List<string>> userData;
+            User user = new User(textBox1.Text, textBox2.Text);
 
-            userData = DbManager.Login(textBox1.Text, textBox2.Text);
+            var result = _authService.Login(user);
 
-            if (userData == null)
+            if (!result.message.Equals(""))
+            {
+                MessageBox.Show("Error During login process: " + result.message);
                 return;
+            }
+
+            List<TaskItem> userData = result.tasks;
 
             this.Hide();
-            new Tasks(userData, textBox1.Text).Show();
+            new Tasks(userData, user.Username, _taskRepository).Show();
         }
 
         private void button1_Click_1(object sender, EventArgs e)
         {
-            if (textBox3.Text.Equals("") || textBox4.Text.Equals("") || textBox5.Text.Equals(""))
+            if (string.IsNullOrWhiteSpace(textBox4.Text) || string.IsNullOrEmpty(textBox3.Text) || string.IsNullOrEmpty(textBox5.Text))
             {
                 MessageBox.Show("Please provide all the required information");
                 return;
             }
 
-            DbManager.Register(textBox4.Text, textBox3.Text, textBox5.Text);
+            var result = _authService.Register(textBox4.Text, textBox3.Text, textBox5.Text);
+
+            if (!result.success)
+                MessageBox.Show("Error During register process: " + result.message);
+            else
+                MessageBox.Show(result.message);
         }
     }
 

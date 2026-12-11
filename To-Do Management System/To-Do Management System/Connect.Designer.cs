@@ -207,7 +207,7 @@ namespace To_Do_Management_System
             this.button1.Location = new System.Drawing.Point(451, 301);
             this.button1.Name = "button1";
             this.button1.Size = new System.Drawing.Size(88, 32);
-            this.button1.TabIndex = 44;
+            this.button1.TabIndex = 39;
             this.button1.Text = "Register";
             this.button1.UseVisualStyleBackColor = false;
             this.button1.Click += new System.EventHandler(this.button1_Click_1);
@@ -229,7 +229,7 @@ namespace To_Do_Management_System
             this.textBox5.Name = "textBox5";
             this.textBox5.PasswordChar = '*';
             this.textBox5.Size = new System.Drawing.Size(153, 27);
-            this.textBox5.TabIndex = 42;
+            this.textBox5.TabIndex = 38;
             // 
             // label6
             // 
@@ -258,7 +258,7 @@ namespace To_Do_Management_System
             this.textBox3.Name = "textBox3";
             this.textBox3.PasswordChar = '*';
             this.textBox3.Size = new System.Drawing.Size(153, 27);
-            this.textBox3.TabIndex = 39;
+            this.textBox3.TabIndex = 37;
             // 
             // textBox4
             // 
@@ -266,7 +266,7 @@ namespace To_Do_Management_System
             this.textBox4.Location = new System.Drawing.Point(419, 131);
             this.textBox4.Name = "textBox4";
             this.textBox4.Size = new System.Drawing.Size(153, 27);
-            this.textBox4.TabIndex = 37;
+            this.textBox4.TabIndex = 36;
             // 
             // label5
             // 
@@ -313,7 +313,7 @@ namespace To_Do_Management_System
             this.loginbtn.Location = new System.Drawing.Point(111, 237);
             this.loginbtn.Name = "loginbtn";
             this.loginbtn.Size = new System.Drawing.Size(99, 32);
-            this.loginbtn.TabIndex = 32;
+            this.loginbtn.TabIndex = 35;
             this.loginbtn.Text = "Login";
             this.loginbtn.UseVisualStyleBackColor = false;
             this.loginbtn.Click += new System.EventHandler(this.loginbtn_Click_1);

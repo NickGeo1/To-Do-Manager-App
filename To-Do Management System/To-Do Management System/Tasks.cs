@@ -4,30 +4,37 @@ using System.Data;
 using System.Drawing;
 using System.Globalization;
 using System.Linq;
+using System.Threading.Tasks;
 using System.Windows.Forms;
+using To_Do_Management_System.Entities;
+using To_Do_Management_System.Repositories;
 
 namespace To_Do_Management_System
 {
     public partial class Tasks : Form
     {
-        private List<List<string>> userData;
-        private List<List<string>> sortedUserData;
-        private string userName;
-        private bool allowClose = true;
+        private readonly TaskRepository _taskRepository;
 
-        public Tasks(List<List<string>> userData, string userName)
+        private List<TaskItem> _userData;
+        private List<TaskItem> _sortedUserData;
+        private string _userName;
+        private bool _allowClose = true;
+
+        public Tasks(List<TaskItem> _userData, string _userName, TaskRepository _taskRepository)
         {
-            this.userData = userData;
-            this.sortedUserData = userData.Select(innerList => new List<string>(innerList)).ToList();
+            this._userData = _userData;
+            this._sortedUserData = _userData.Select(task => new TaskItem(task.Id, task.Pending, task.Title, task.Desc, task.Priority, task.Deadline)).ToList();
 
-            this.userName = userName;
+            this._userName = _userName;
+
+            this._taskRepository = _taskRepository;
 
             InitializeComponent();
 
             panel1.AutoScroll = true;
             this.FormBorderStyle = FormBorderStyle.FixedDialog;
 
-            label2.Text = userName + "'s to-do tasks";
+            label2.Text = _userName + "'s to-do tasks";
             label2.Location = new Point(this.Width / 2 - label2.Width / 2, label2.Location.Y);
 
             InitTable();
@@ -35,7 +42,7 @@ namespace To_Do_Management_System
 
         private void InitTable()
         {
-            if (userData.Count == 0)
+            if (_userData.Count == 0)
             {
                 tableLayoutPanel1.Visible = false;
                 label1.Visible = true;
@@ -122,13 +129,13 @@ namespace To_Do_Management_System
             tableLayoutPanel1.Controls.Add(delete, 6, 0);
 
             // Add tasks as rows
-            foreach(List<string> taskData in userData)
+            foreach(TaskItem task in _userData)
             {
-                AddTask(taskData[1], taskData[2], taskData[3], taskData[4], taskData[5]);
+                AddTask(task);
             }
         }
 
-        private void AddTask(string pending, string title, string desc, string priority, string deadline)
+        private void AddTask(TaskItem task)
         {
             //Make table visible and get style data
             label1.Visible = false;
@@ -141,13 +148,14 @@ namespace To_Do_Management_System
             // Create a status label with click event
             Label pendingLabel = new Label
             {
-                Text = pending,
+                Tag = task.Id,
+                Text = task.Pending,
                 AutoSize = true,
                 Dock = DockStyle.Fill,
                 TextAlign = ContentAlignment.MiddleCenter,
                 Cursor = Cursors.Hand,
                 MinimumSize = new Size(0, rowHeight),
-                ForeColor = pending.Equals("Pending") ? Color.DarkOrange : Color.Green
+                ForeColor = task.Pending.Equals("Pending") ? Color.DarkOrange : Color.Green
         };
 
             pendingLabel.Click += StatusChange;
@@ -155,7 +163,8 @@ namespace To_Do_Management_System
             // Create a task name label
             Label titleLabel = new Label
             {
-                Text = title,
+                Tag = task.Id,
+                Text = task.Title,
                 AutoSize = true,
                 Dock = DockStyle.Fill,
                 TextAlign = ContentAlignment.MiddleCenter,
@@ -165,7 +174,8 @@ namespace To_Do_Management_System
             // Create a task description label
             Label descLabel = new Label 
             {
-                Text = desc,
+                Tag = task.Id,
+                Text = task.Desc,
                 AutoSize = true,
                 Dock = DockStyle.Fill,
                 TextAlign = ContentAlignment.MiddleCenter,
@@ -176,17 +186,19 @@ namespace To_Do_Management_System
             // Create a task label indicating priority
             Label prioritryLabel = new Label
             {
-                Text = priority,
+                Tag = task.Id,
+                Text = task.Priority,
                 AutoSize = true,
                 Dock = DockStyle.Fill,
                 TextAlign = ContentAlignment.MiddleCenter,
-                ForeColor = ReturnPriorityColor(int.Parse(priority))
+                ForeColor = ReturnPriorityColor(int.Parse(task.Priority))
             };
 
             // Create a task label for the deadline
             Label deadlineLabel = new Label
             {
-                Text = deadline,
+                Tag = task.Id,
+                Text = task.Deadline,
                 AutoSize = true,
                 Dock = DockStyle.Fill,
                 TextAlign = ContentAlignment.MiddleCenter,
@@ -195,19 +207,20 @@ namespace To_Do_Management_System
             //Create the icons for delete/modify
             PictureBox delete = new PictureBox
             {
+                Tag = task.Id,
                 Image = Properties.Resources.delete,
                 SizeMode = PictureBoxSizeMode.Zoom,
                 Width = colWidth - 8,
                 Height = rowHeight - 8,
                 Cursor = Cursors.Hand,
                 Anchor = AnchorStyles.None
-
             };
 
             delete.Click += DeleteTaskEvent;
 
             PictureBox modify = new PictureBox
             {
+                Tag = task.Id,
                 Image = Properties.Resources.modify,
                 SizeMode = PictureBoxSizeMode.Zoom,
                 Width = colWidth - 8,
@@ -251,28 +264,55 @@ namespace To_Do_Management_System
 
         private void StatusChange(object sender, EventArgs e)
         {
+            //modify status from database first and only if succeeds, update UI and list
+            string selectedId = ((Label)sender).Tag.ToString();
+
             string text = ((Label)sender).Text;
             string newText = text.Equals("Pending") ? "Completed" : "Pending";
+
+            var result = _taskRepository.UpdateTaskStatusById(selectedId, newText);
+
+            if (!result.message.Equals(""))
+            {
+                MessageBox.Show("Could not update task status from database: " + result.message);
+                return;
+            }     
+            else if (!result.singleRowChanged)
+            {
+                MessageBox.Show("Something unexpected occured during update of task status in database");
+                return;
+            }
+
             Color newColor = newText.Equals("Pending") ? Color.DarkOrange : Color.Green;
             ((Label)sender).Text = newText;
             ((Label)sender).ForeColor = newColor;
 
-            int sortedRow = tableLayoutPanel1.GetRow((Label)sender);
-            string id = sortedUserData[sortedRow - 1][0];
-            int defaultRow = userData.IndexOf(userData.Where(li => li[0].Equals(id)).First());
-
-            sortedUserData[sortedRow - 1][1] = newText;
-            userData[defaultRow][1] = newText;
-
-            DbManager.ModifyStatusDb(id, newText);
+            _sortedUserData.Find(task => task.Id == selectedId).Pending = newText;
+            _userData.Find(task => task.Id == selectedId).Pending = newText;
+           
         }
 
         private void DeleteTaskEvent(object sender, EventArgs e)
-        {
+        { 
+            //delete from database first and only if succeeds, update UI and list
+            string selectedId = ((PictureBox)sender).Tag.ToString();
+
+            var result = _taskRepository.DeleteTaskById(selectedId);
+
+            if (!result.message.Equals(""))
+            {
+                MessageBox.Show("Could not delete task from database: " + result.message);
+                return;
+            }
+            else if (!result.singleRowChanged)
+            {
+                MessageBox.Show("Something unexpected occured during deletion of task in database");
+                return;
+            }
+
             this.Hide();
 
             int taskRow = tableLayoutPanel1.GetRow((PictureBox)sender);
-            string taskId = sortedUserData[taskRow - 1][0];
 
             // 1. Remove all controls in the row
             for (int i = 0; i <= tableLayoutPanel1.ColumnCount - 1; i++)
@@ -280,7 +320,6 @@ namespace To_Do_Management_System
                 var control = tableLayoutPanel1.GetControlFromPosition(i, taskRow);
                 tableLayoutPanel1.Controls.Remove(control);
                 control.Dispose();
-
             }
 
             // 2. Move all rows below up by one
@@ -302,30 +341,26 @@ namespace To_Do_Management_System
                 label1.Visible = true;
             }
 
-            DbManager.DeleteTaskDb(taskId);
-
-            sortedUserData.RemoveAt(taskRow -1);
-            int defTaskRow = userData.IndexOf(userData.Where(li => li[0].Equals(taskId)).First());
-            userData.RemoveAt(defTaskRow);
+            _sortedUserData.Remove(_sortedUserData.Find(task => task.Id == selectedId));
+            _userData.Remove(_userData.Find(task => task.Id == selectedId));
 
             this.Show();
         }
 
         private void ModifyTaskEvent(object sender, EventArgs e)
         {
-            allowClose = false;
-            int modRow = tableLayoutPanel1.GetRow((PictureBox)sender);
-            string modId = sortedUserData[modRow - 1][0];
+            _allowClose = false;
+            string modId = ((PictureBox)sender).Tag.ToString();
             this.Close();
-            new TaskDetails(modId, userName, userData).Show();
+            new TaskDetails(modId, _userName, _userData, _taskRepository).Show();
         }
 
 
         private void addTodoTaskToolStripMenuItem_Click(object sender, EventArgs e)
         {
-            allowClose = false;
+            _allowClose = false;
             this.Close();
-            new TaskDetails("", userName, userData).Show();    
+            new TaskDetails("", _userName, _userData, _taskRepository).Show();    
         }
 
         private void prioriyToolStripMenuItem_Click_1(object sender, EventArgs e)
@@ -334,45 +369,57 @@ namespace To_Do_Management_System
             TableLayoutPanel dataTable = tableLayoutPanel1;
             string sortBy = ((ToolStripMenuItem)sender).Text;
 
-            List<List<string>> data = null;
-
             this.Hide();
 
             // Apply chosen sort
             if (sortBy.Equals("Priority") && ((ToolStripMenuItem)sender).Checked)
             {
                 dateToolStripMenuItem.Checked = false;
-                sortedUserData = sortedUserData.OrderBy(li => int.Parse(li[4])).ToList();
-                data = sortedUserData;
+                _sortedUserData = _sortedUserData.OrderBy(task => int.Parse(task.Priority)).ToList();
             }
             else if(sortBy.Equals("Priority") && !((ToolStripMenuItem)sender).Checked)
             {
-                sortedUserData = userData.Select(innerList => new List<string>(innerList)).ToList();
-                data = userData;
+                _sortedUserData = _userData.Select(task => new TaskItem(task.Id, task.Pending, task.Title, task.Desc, task.Priority, task.Deadline)).ToList();
             }
             else if(sortBy.Equals("Date") && ((ToolStripMenuItem)sender).Checked)
             {
                 prioriyToolStripMenuItem.Checked = false;
-                sortedUserData = sortedUserData.OrderBy(li => DateTime.ParseExact(li[5], "MM/dd/yyyy", CultureInfo.InvariantCulture)).ToList();
-                data = sortedUserData;
+                _sortedUserData = _sortedUserData.OrderBy(task => DateTime.ParseExact(task.Deadline, "MM/dd/yyyy", CultureInfo.InvariantCulture)).ToList();
             }
             else if(sortBy.Equals("Date") && !((ToolStripMenuItem)sender).Checked)
             {
-                sortedUserData = userData.Select(innerList => new List<string>(innerList)).ToList();
-                data = userData;
+                _sortedUserData = _userData.Select(task => new TaskItem(task.Id, task.Pending, task.Title, task.Desc, task.Priority, task.Deadline)).ToList();
             }
           
             //Remove old and add new sorted text with correct format
+            //Also change the ids to the pictureboxes
             for (int row = 1; row <= dataTable.RowCount - 1; row++)
             {
-                for (int col = 0; col <= dataTable.ColumnCount - 3; col++)
+                for (int col = 0; col <= dataTable.ColumnCount - 1; col++)
                 {
                     Control ctrl = dataTable.GetControlFromPosition(col, row);
-                    ctrl.Text = data[row - 1][col + 1];                 
-                    if (col == 0)
-                        ctrl.ForeColor = ctrl.Text.Equals("Pending") ? Color.DarkOrange : Color.Green;
-                    if (col == 3)
-                        ctrl.ForeColor = ReturnPriorityColor(int.Parse(data[row - 1][4]));
+                    ctrl.Tag = _sortedUserData[row - 1].Id;
+
+                    switch (col)
+                    {
+                        case 0:
+                            ctrl.Text = _sortedUserData[row - 1].Pending;
+                            ctrl.ForeColor = ctrl.Text.Equals("Pending") ? Color.DarkOrange : Color.Green;
+                            break;
+                        case 1:
+                            ctrl.Text = _sortedUserData[row - 1].Title;
+                            break;
+                        case 2:
+                            ctrl.Text = _sortedUserData[row - 1].Desc;
+                            break;
+                        case 3:
+                            ctrl.Text = _sortedUserData[row - 1].Priority;
+                            ctrl.ForeColor = ReturnPriorityColor(int.Parse(_sortedUserData[row - 1].Priority));
+                            break;
+                        case 4:
+                            ctrl.Text = _sortedUserData[row - 1].Deadline;
+                            break;
+                    }   
                 }
             }
 
@@ -387,7 +434,7 @@ namespace To_Do_Management_System
 
         private void Form2_FormClosed(object sender, FormClosedEventArgs e)
         {
-            if(allowClose)
+            if(_allowClose)
                 Application.OpenForms[0].Show();
         }
     }

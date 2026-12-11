@@ -116,13 +116,17 @@
     </Reference>
   </ItemGroup>
   <ItemGroup>
-    <Compile Include="DbManager.cs" />
     <Compile Include="Connect.cs">
       <SubType>Form</SubType>
     </Compile>
     <Compile Include="Connect.Designer.cs">
       <DependentUpon>Connect.cs</DependentUpon>
     </Compile>
+    <Compile Include="Entities\TaskItem.cs" />
+    <Compile Include="Entities\User.cs" />
+    <Compile Include="Repositories\TaskRepository.cs" />
+    <Compile Include="Repositories\UserRepository.cs" />
+    <Compile Include="Services\AuthService.cs" />
     <Compile Include="Tasks.cs">
       <SubType>Form</SubType>
     </Compile>
@@ -137,6 +141,7 @@
     </Compile>
     <Compile Include="Program.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
+    <Compile Include="Utilities\DbConnectionHelper.cs" />
     <EmbeddedResource Include="Connect.resx">
       <DependentUpon>Connect.cs</DependentUpon>
     </EmbeddedResource>
@@ -191,5 +196,6 @@
       <Install>false</Install>
     </BootstrapperPackage>
   </ItemGroup>
+  <ItemGroup />
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
 </Project>

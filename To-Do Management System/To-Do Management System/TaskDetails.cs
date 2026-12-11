@@ -3,38 +3,40 @@ using System.Collections.Generic;
 using System.Globalization;
 using System.Linq;
 using System.Windows.Forms;
+using To_Do_Management_System.Entities;
+using To_Do_Management_System.Repositories;
 
 namespace To_Do_Management_System
 {
     public partial class TaskDetails : Form
     {
-        private string taskTitle;
-        private string taskDesc;
-        private decimal taskPriority;
-        private string taskDeadline;
+        private readonly TaskRepository _taskRepository;
 
-        private string modId;
-        private string userName;
-        private List<List<string>> userData;
+        private TaskItem _modTask = null;
+        private string _userName;
+        private List<TaskItem> _userData;
 
-        public TaskDetails(string modId, string userName, List<List<string>> userData)
+        public TaskDetails(string modId, string _userName, List<TaskItem> _userData, TaskRepository _taskRepository)
         {
             InitializeComponent();
 
             this.FormBorderStyle = FormBorderStyle.FixedDialog;
             dateTimePicker1.MinDate = DateTime.Today;
 
-            this.modId = modId;
-            this.userName = userName;
-            this.userData = userData;
+            this._userName = _userName;
+            this._userData = _userData;
+
+            this._taskRepository = _taskRepository;
 
             if (!modId.Equals(""))
             {
-                int modRow = userData.IndexOf(userData.Where(li => li[0].Equals(modId)).First());
-                textBox1.Text = userData[modRow][2];
-                richTextBox1.Text = userData[modRow][3];
-                numericUpDown1.Value = decimal.Parse(userData[modRow][4]);
-                DateTime date = DateTime.ParseExact(userData[modRow][5], "MM/dd/yyyy", CultureInfo.InvariantCulture);
+                // This TaskItem object refers to the list object directly
+                this._modTask = _userData.Find(task => task.Id == modId);
+
+                textBox1.Text = this._modTask.Title;
+                richTextBox1.Text = this._modTask.Desc;
+                numericUpDown1.Value = decimal.Parse(this._modTask.Priority);
+                DateTime date = DateTime.ParseExact(this._modTask.Deadline, "MM/dd/yyyy", CultureInfo.InvariantCulture);
                 DateTime today = DateTime.ParseExact(DateTime.Today.ToString("MM/dd/yyyy"), "MM/dd/yyyy", CultureInfo.InvariantCulture);
                 dateTimePicker1.Value = date < today ?  today : date;
             }
@@ -42,28 +44,51 @@ namespace To_Do_Management_System
 
         private void button1_Click(object sender, EventArgs e)
         {
-            taskTitle = textBox1.Text;
-            taskDesc = richTextBox1.Text;
-            taskPriority = numericUpDown1.Value;
-            taskDeadline = dateTimePicker1.Value.ToString("MM/dd/yyyy");
+            string taskTitle = textBox1.Text;
+            string taskDesc = richTextBox1.Text;
+            string taskPriority = numericUpDown1.Value.ToString();
+            string taskDeadline = dateTimePicker1.Value.ToString("MM/dd/yyyy");
 
-            if(!modId.Equals(""))
+            if(this._modTask != null)
             {
-                DbManager.ModifyTaskDb(modId, taskTitle, taskDesc, taskPriority.ToString(), taskDeadline);
-                int modrow = userData.IndexOf(userData.Where(li => li[0].Equals(modId)).First());
-                userData[modrow] = new List<string> {userData[modrow][0], userData[modrow][1], taskTitle, taskDesc, taskPriority.ToString(), taskDeadline };
-            }
-            else
-            {
-                string id = DbManager.InsertTaskDb(userName, "Pending", taskTitle, taskDesc, taskPriority.ToString(), taskDeadline);
+                //update database first and if it succeeds, update the local list as well
+                TaskItem newTask = new TaskItem(this._modTask.Id, this._modTask.Pending, taskTitle, taskDesc, taskPriority, taskDeadline);
 
-                if(id == null)
+                var result = _taskRepository.UpdateTaskById(newTask);
+
+                if (!result.message.Equals(""))
                 {
-                    MessageBox.Show("Could not add new task to the table");
+                    MessageBox.Show("Could not update task from database: " + result.message);
+                    return;
+                }
+                else if (!result.singleRowChanged)
+                {
+                    MessageBox.Show("Something unexpected occured during update of task in database");
                     return;
                 }
 
-                userData.Add(new List<string> {id, "Pending", taskTitle, taskDesc, taskPriority.ToString(), taskDeadline });
+                this._modTask.Title = newTask.Title;
+                this._modTask.Desc = newTask.Desc;
+                this._modTask.Priority = newTask.Priority;
+                this._modTask.Deadline = newTask.Deadline;
+            }
+            else
+            {
+                TaskItem task = new TaskItem("", "Pending", taskTitle, taskDesc, taskPriority, taskDeadline);
+                var result = _taskRepository.AddTask(task, _userName);
+
+                if (!result.message.Equals(""))
+                {
+                    MessageBox.Show("An error occured while trying to add task info into database: " + result.message);
+                    return;
+                }
+                else if(result.lastId == null)
+                {
+                    MessageBox.Show("Could not add task info into database");
+                    return;
+                }
+
+                _userData.Add(new TaskItem(result.lastId, "Pending", taskTitle, taskDesc, taskPriority, taskDeadline));
             }
             
             this.Close();
@@ -76,7 +101,7 @@ namespace To_Do_Management_System
 
         private void Form3_FormClosed(object sender, FormClosedEventArgs e)
         {
-            new Tasks(userData, userName).Show();
+            new Tasks(_userData, _userName, _taskRepository).Show();
         }
     }
 }
