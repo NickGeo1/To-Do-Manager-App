@@ -21,7 +21,7 @@ namespace To_Do_Management_System
             InitializeComponent();
 
             this.FormBorderStyle = FormBorderStyle.FixedDialog;
-            dateTimePicker1.MinDate = DateTime.Today;
+            dateTimePickerDeadline.MinDate = DateTime.Today;
 
             this._userName = userName;
             this._userData = userData;
@@ -33,21 +33,21 @@ namespace To_Do_Management_System
                 // This TaskItem object refers to the list object directly
                 this._modTask = _userData.Find(task => task.Id == modId);
 
-                textBox1.Text = this._modTask.Title;
-                richTextBox1.Text = this._modTask.Desc;
-                numericUpDown1.Value = decimal.Parse(this._modTask.Priority);
+                textBoxTitle.Text = this._modTask.Title;
+                richTextBoxDescription.Text = this._modTask.Desc;
+                numericUpDownPriority.Value = decimal.Parse(this._modTask.Priority);
                 DateTime date = DateTime.ParseExact(this._modTask.Deadline, "MM/dd/yyyy", CultureInfo.InvariantCulture);
                 DateTime today = DateTime.ParseExact(DateTime.Today.ToString("MM/dd/yyyy", CultureInfo.InvariantCulture), "MM/dd/yyyy", CultureInfo.InvariantCulture);
-                dateTimePicker1.Value = date < today ?  today : date;
+                dateTimePickerDeadline.Value = date < today ?  today : date;
             }
         }
 
         private void button1_Click(object sender, EventArgs e)
         {
-            string taskTitle = textBox1.Text;
-            string taskDesc = richTextBox1.Text;
-            string taskPriority = numericUpDown1.Value.ToString();
-            string taskDeadline = dateTimePicker1.Value.ToString("MM/dd/yyyy", CultureInfo.InvariantCulture);
+            string taskTitle = textBoxTitle.Text;
+            string taskDesc = richTextBoxDescription.Text;
+            string taskPriority = numericUpDownPriority.Value.ToString();
+            string taskDeadline = dateTimePickerDeadline.Value.ToString("MM/dd/yyyy", CultureInfo.InvariantCulture);
 
             if (string.IsNullOrWhiteSpace(taskTitle))
             {

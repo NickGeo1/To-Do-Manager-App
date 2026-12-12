@@ -35,27 +35,27 @@ namespace To_Do_Management_System
             this.label10 = new System.Windows.Forms.Label();
             this.button2 = new System.Windows.Forms.Button();
             this.label11 = new System.Windows.Forms.Label();
-            this.textBox6 = new System.Windows.Forms.TextBox();
+            this.textBoxDbPassword = new System.Windows.Forms.TextBox();
             this.label12 = new System.Windows.Forms.Label();
             this.label13 = new System.Windows.Forms.Label();
-            this.textBox7 = new System.Windows.Forms.TextBox();
-            this.textBox8 = new System.Windows.Forms.TextBox();
-            this.panel1 = new System.Windows.Forms.Panel();
+            this.textBoxDbUsername = new System.Windows.Forms.TextBox();
+            this.textBoxDbServer = new System.Windows.Forms.TextBox();
+            this.loginPanel = new System.Windows.Forms.Panel();
             this.label9 = new System.Windows.Forms.Label();
             this.label3 = new System.Windows.Forms.Label();
-            this.button1 = new System.Windows.Forms.Button();
+            this.registerButton = new System.Windows.Forms.Button();
             this.label8 = new System.Windows.Forms.Label();
-            this.textBox5 = new System.Windows.Forms.TextBox();
+            this.textBoxRegisterPassword2 = new System.Windows.Forms.TextBox();
             this.label6 = new System.Windows.Forms.Label();
             this.label7 = new System.Windows.Forms.Label();
-            this.textBox3 = new System.Windows.Forms.TextBox();
-            this.textBox4 = new System.Windows.Forms.TextBox();
+            this.textBoxRegisterPassword = new System.Windows.Forms.TextBox();
+            this.textBoxRegisterUsername = new System.Windows.Forms.TextBox();
             this.label5 = new System.Windows.Forms.Label();
             this.label4 = new System.Windows.Forms.Label();
-            this.textBox2 = new System.Windows.Forms.TextBox();
-            this.textBox1 = new System.Windows.Forms.TextBox();
-            this.loginbtn = new System.Windows.Forms.Button();
-            this.panel1.SuspendLayout();
+            this.textBoxLoginPassword = new System.Windows.Forms.TextBox();
+            this.textBoxLoginUsername = new System.Windows.Forms.TextBox();
+            this.loginButton = new System.Windows.Forms.Button();
+            this.loginPanel.SuspendLayout();
             this.SuspendLayout();
             // 
             // label1
@@ -112,14 +112,14 @@ namespace To_Do_Management_System
             this.label11.TabIndex = 51;
             this.label11.Text = "Password:";
             // 
-            // textBox6
+            // textBoxDbPassword
             // 
-            this.textBox6.Font = new System.Drawing.Font("Calibri", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.textBox6.Location = new System.Drawing.Point(257, 352);
-            this.textBox6.Name = "textBox6";
-            this.textBox6.PasswordChar = '*';
-            this.textBox6.Size = new System.Drawing.Size(153, 27);
-            this.textBox6.TabIndex = 50;
+            this.textBoxDbPassword.Font = new System.Drawing.Font("Calibri", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.textBoxDbPassword.Location = new System.Drawing.Point(257, 352);
+            this.textBoxDbPassword.Name = "textBoxDbPassword";
+            this.textBoxDbPassword.PasswordChar = '*';
+            this.textBoxDbPassword.Size = new System.Drawing.Size(153, 27);
+            this.textBoxDbPassword.TabIndex = 50;
             // 
             // label12
             // 
@@ -141,43 +141,43 @@ namespace To_Do_Management_System
             this.label13.TabIndex = 48;
             this.label13.Text = "Server:";
             // 
-            // textBox7
+            // textBoxDbUsername
             // 
-            this.textBox7.Font = new System.Drawing.Font("Calibri", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.textBox7.Location = new System.Drawing.Point(257, 291);
-            this.textBox7.Name = "textBox7";
-            this.textBox7.Size = new System.Drawing.Size(153, 27);
-            this.textBox7.TabIndex = 47;
+            this.textBoxDbUsername.Font = new System.Drawing.Font("Calibri", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.textBoxDbUsername.Location = new System.Drawing.Point(257, 291);
+            this.textBoxDbUsername.Name = "textBoxDbUsername";
+            this.textBoxDbUsername.Size = new System.Drawing.Size(153, 27);
+            this.textBoxDbUsername.TabIndex = 47;
             // 
-            // textBox8
+            // textBoxDbServer
             // 
-            this.textBox8.Font = new System.Drawing.Font("Calibri", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.textBox8.Location = new System.Drawing.Point(257, 233);
-            this.textBox8.Name = "textBox8";
-            this.textBox8.Size = new System.Drawing.Size(153, 27);
-            this.textBox8.TabIndex = 45;
-            this.textBox8.Text = "localhost";
+            this.textBoxDbServer.Font = new System.Drawing.Font("Calibri", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.textBoxDbServer.Location = new System.Drawing.Point(257, 233);
+            this.textBoxDbServer.Name = "textBoxDbServer";
+            this.textBoxDbServer.Size = new System.Drawing.Size(153, 27);
+            this.textBoxDbServer.TabIndex = 45;
+            this.textBoxDbServer.Text = "localhost";
             // 
-            // panel1
+            // loginPanel
             // 
-            this.panel1.Controls.Add(this.label9);
-            this.panel1.Controls.Add(this.label3);
-            this.panel1.Controls.Add(this.button1);
-            this.panel1.Controls.Add(this.label8);
-            this.panel1.Controls.Add(this.textBox5);
-            this.panel1.Controls.Add(this.label6);
-            this.panel1.Controls.Add(this.label7);
-            this.panel1.Controls.Add(this.textBox3);
-            this.panel1.Controls.Add(this.textBox4);
-            this.panel1.Controls.Add(this.label5);
-            this.panel1.Controls.Add(this.label4);
-            this.panel1.Controls.Add(this.textBox2);
-            this.panel1.Controls.Add(this.textBox1);
-            this.panel1.Controls.Add(this.loginbtn);
-            this.panel1.Location = new System.Drawing.Point(2, 119);
-            this.panel1.Name = "panel1";
-            this.panel1.Size = new System.Drawing.Size(666, 380);
-            this.panel1.TabIndex = 53;
+            this.loginPanel.Controls.Add(this.label9);
+            this.loginPanel.Controls.Add(this.label3);
+            this.loginPanel.Controls.Add(this.registerButton);
+            this.loginPanel.Controls.Add(this.label8);
+            this.loginPanel.Controls.Add(this.textBoxRegisterPassword2);
+            this.loginPanel.Controls.Add(this.label6);
+            this.loginPanel.Controls.Add(this.label7);
+            this.loginPanel.Controls.Add(this.textBoxRegisterPassword);
+            this.loginPanel.Controls.Add(this.textBoxRegisterUsername);
+            this.loginPanel.Controls.Add(this.label5);
+            this.loginPanel.Controls.Add(this.label4);
+            this.loginPanel.Controls.Add(this.textBoxLoginPassword);
+            this.loginPanel.Controls.Add(this.textBoxLoginUsername);
+            this.loginPanel.Controls.Add(this.loginButton);
+            this.loginPanel.Location = new System.Drawing.Point(2, 119);
+            this.loginPanel.Name = "loginPanel";
+            this.loginPanel.Size = new System.Drawing.Size(666, 380);
+            this.loginPanel.TabIndex = 53;
             // 
             // label9
             // 
@@ -199,18 +199,18 @@ namespace To_Do_Management_System
             this.label3.TabIndex = 38;
             this.label3.Text = "Don\'t have an account?";
             // 
-            // button1
+            // registerButton
             // 
-            this.button1.BackColor = System.Drawing.Color.Linen;
-            this.button1.Cursor = System.Windows.Forms.Cursors.Hand;
-            this.button1.Font = new System.Drawing.Font("Calibri", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.button1.Location = new System.Drawing.Point(451, 301);
-            this.button1.Name = "button1";
-            this.button1.Size = new System.Drawing.Size(88, 32);
-            this.button1.TabIndex = 39;
-            this.button1.Text = "Register";
-            this.button1.UseVisualStyleBackColor = false;
-            this.button1.Click += new System.EventHandler(this.button1_Click_1);
+            this.registerButton.BackColor = System.Drawing.Color.Linen;
+            this.registerButton.Cursor = System.Windows.Forms.Cursors.Hand;
+            this.registerButton.Font = new System.Drawing.Font("Calibri", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.registerButton.Location = new System.Drawing.Point(451, 301);
+            this.registerButton.Name = "registerButton";
+            this.registerButton.Size = new System.Drawing.Size(88, 32);
+            this.registerButton.TabIndex = 39;
+            this.registerButton.Text = "Register";
+            this.registerButton.UseVisualStyleBackColor = false;
+            this.registerButton.Click += new System.EventHandler(this.button1_Click_1);
             // 
             // label8
             // 
@@ -222,14 +222,14 @@ namespace To_Do_Management_System
             this.label8.TabIndex = 43;
             this.label8.Text = "Confirm password";
             // 
-            // textBox5
+            // textBoxRegisterPassword2
             // 
-            this.textBox5.Font = new System.Drawing.Font("Calibri", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.textBox5.Location = new System.Drawing.Point(419, 250);
-            this.textBox5.Name = "textBox5";
-            this.textBox5.PasswordChar = '*';
-            this.textBox5.Size = new System.Drawing.Size(153, 27);
-            this.textBox5.TabIndex = 38;
+            this.textBoxRegisterPassword2.Font = new System.Drawing.Font("Calibri", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.textBoxRegisterPassword2.Location = new System.Drawing.Point(419, 250);
+            this.textBoxRegisterPassword2.Name = "textBoxRegisterPassword2";
+            this.textBoxRegisterPassword2.PasswordChar = '*';
+            this.textBoxRegisterPassword2.Size = new System.Drawing.Size(153, 27);
+            this.textBoxRegisterPassword2.TabIndex = 38;
             // 
             // label6
             // 
@@ -251,22 +251,22 @@ namespace To_Do_Management_System
             this.label7.TabIndex = 40;
             this.label7.Text = "Username";
             // 
-            // textBox3
+            // textBoxRegisterPassword
             // 
-            this.textBox3.Font = new System.Drawing.Font("Calibri", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.textBox3.Location = new System.Drawing.Point(419, 189);
-            this.textBox3.Name = "textBox3";
-            this.textBox3.PasswordChar = '*';
-            this.textBox3.Size = new System.Drawing.Size(153, 27);
-            this.textBox3.TabIndex = 37;
+            this.textBoxRegisterPassword.Font = new System.Drawing.Font("Calibri", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.textBoxRegisterPassword.Location = new System.Drawing.Point(419, 189);
+            this.textBoxRegisterPassword.Name = "textBoxRegisterPassword";
+            this.textBoxRegisterPassword.PasswordChar = '*';
+            this.textBoxRegisterPassword.Size = new System.Drawing.Size(153, 27);
+            this.textBoxRegisterPassword.TabIndex = 37;
             // 
-            // textBox4
+            // textBoxRegisterUsername
             // 
-            this.textBox4.Font = new System.Drawing.Font("Calibri", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.textBox4.Location = new System.Drawing.Point(419, 131);
-            this.textBox4.Name = "textBox4";
-            this.textBox4.Size = new System.Drawing.Size(153, 27);
-            this.textBox4.TabIndex = 36;
+            this.textBoxRegisterUsername.Font = new System.Drawing.Font("Calibri", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.textBoxRegisterUsername.Location = new System.Drawing.Point(419, 131);
+            this.textBoxRegisterUsername.Name = "textBoxRegisterUsername";
+            this.textBoxRegisterUsername.Size = new System.Drawing.Size(153, 27);
+            this.textBoxRegisterUsername.TabIndex = 36;
             // 
             // label5
             // 
@@ -288,35 +288,35 @@ namespace To_Do_Management_System
             this.label4.TabIndex = 35;
             this.label4.Text = "Username";
             // 
-            // textBox2
+            // textBoxLoginPassword
             // 
-            this.textBox2.Font = new System.Drawing.Font("Calibri", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.textBox2.Location = new System.Drawing.Point(87, 189);
-            this.textBox2.Name = "textBox2";
-            this.textBox2.PasswordChar = '*';
-            this.textBox2.Size = new System.Drawing.Size(153, 27);
-            this.textBox2.TabIndex = 34;
+            this.textBoxLoginPassword.Font = new System.Drawing.Font("Calibri", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.textBoxLoginPassword.Location = new System.Drawing.Point(87, 189);
+            this.textBoxLoginPassword.Name = "textBoxLoginPassword";
+            this.textBoxLoginPassword.PasswordChar = '*';
+            this.textBoxLoginPassword.Size = new System.Drawing.Size(153, 27);
+            this.textBoxLoginPassword.TabIndex = 34;
             // 
-            // textBox1
+            // textBoxLoginUsername
             // 
-            this.textBox1.Font = new System.Drawing.Font("Calibri", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.textBox1.Location = new System.Drawing.Point(87, 131);
-            this.textBox1.Name = "textBox1";
-            this.textBox1.Size = new System.Drawing.Size(153, 27);
-            this.textBox1.TabIndex = 33;
+            this.textBoxLoginUsername.Font = new System.Drawing.Font("Calibri", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.textBoxLoginUsername.Location = new System.Drawing.Point(87, 131);
+            this.textBoxLoginUsername.Name = "textBoxLoginUsername";
+            this.textBoxLoginUsername.Size = new System.Drawing.Size(153, 27);
+            this.textBoxLoginUsername.TabIndex = 33;
             // 
-            // loginbtn
+            // loginButton
             // 
-            this.loginbtn.BackColor = System.Drawing.Color.Linen;
-            this.loginbtn.Cursor = System.Windows.Forms.Cursors.Hand;
-            this.loginbtn.Font = new System.Drawing.Font("Calibri", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.loginbtn.Location = new System.Drawing.Point(111, 237);
-            this.loginbtn.Name = "loginbtn";
-            this.loginbtn.Size = new System.Drawing.Size(99, 32);
-            this.loginbtn.TabIndex = 35;
-            this.loginbtn.Text = "Login";
-            this.loginbtn.UseVisualStyleBackColor = false;
-            this.loginbtn.Click += new System.EventHandler(this.loginbtn_Click_1);
+            this.loginButton.BackColor = System.Drawing.Color.Linen;
+            this.loginButton.Cursor = System.Windows.Forms.Cursors.Hand;
+            this.loginButton.Font = new System.Drawing.Font("Calibri", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.loginButton.Location = new System.Drawing.Point(111, 237);
+            this.loginButton.Name = "loginButton";
+            this.loginButton.Size = new System.Drawing.Size(99, 32);
+            this.loginButton.TabIndex = 35;
+            this.loginButton.Text = "Login";
+            this.loginButton.UseVisualStyleBackColor = false;
+            this.loginButton.Click += new System.EventHandler(this.loginbtn_Click_1);
             // 
             // Todo_App
             // 
@@ -324,15 +324,15 @@ namespace To_Do_Management_System
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
             this.BackColor = System.Drawing.Color.OldLace;
             this.ClientSize = new System.Drawing.Size(670, 500);
-            this.Controls.Add(this.panel1);
+            this.Controls.Add(this.loginPanel);
             this.Controls.Add(this.label10);
             this.Controls.Add(this.button2);
             this.Controls.Add(this.label11);
-            this.Controls.Add(this.textBox6);
+            this.Controls.Add(this.textBoxDbPassword);
             this.Controls.Add(this.label12);
             this.Controls.Add(this.label13);
-            this.Controls.Add(this.textBox7);
-            this.Controls.Add(this.textBox8);
+            this.Controls.Add(this.textBoxDbUsername);
+            this.Controls.Add(this.textBoxDbServer);
             this.Controls.Add(this.label2);
             this.Controls.Add(this.label1);
             this.FormBorderStyle = System.Windows.Forms.FormBorderStyle.FixedDialog;
@@ -342,8 +342,8 @@ namespace To_Do_Management_System
             this.StartPosition = System.Windows.Forms.FormStartPosition.CenterScreen;
             this.Text = "To-Do Manager";
             this.VisibleChanged += new System.EventHandler(this.Todo_App_VisibleChanged);
-            this.panel1.ResumeLayout(false);
-            this.panel1.PerformLayout();
+            this.loginPanel.ResumeLayout(false);
+            this.loginPanel.PerformLayout();
             this.ResumeLayout(false);
             this.PerformLayout();
 
@@ -356,26 +356,26 @@ namespace To_Do_Management_System
         private System.Windows.Forms.Label label10;
         private System.Windows.Forms.Button button2;
         private System.Windows.Forms.Label label11;
-        private System.Windows.Forms.TextBox textBox6;
+        private System.Windows.Forms.TextBox textBoxDbPassword;
         private System.Windows.Forms.Label label12;
         private System.Windows.Forms.Label label13;
-        private System.Windows.Forms.TextBox textBox7;
-        private System.Windows.Forms.TextBox textBox8;
-        private System.Windows.Forms.Panel panel1;
+        private System.Windows.Forms.TextBox textBoxDbUsername;
+        private System.Windows.Forms.TextBox textBoxDbServer;
+        private System.Windows.Forms.Panel loginPanel;
         private System.Windows.Forms.Label label9;
         private System.Windows.Forms.Label label3;
-        private System.Windows.Forms.Button button1;
+        private System.Windows.Forms.Button registerButton;
         private System.Windows.Forms.Label label8;
-        private System.Windows.Forms.TextBox textBox5;
+        private System.Windows.Forms.TextBox textBoxRegisterPassword2;
         private System.Windows.Forms.Label label6;
         private System.Windows.Forms.Label label7;
-        private System.Windows.Forms.TextBox textBox3;
-        private System.Windows.Forms.TextBox textBox4;
+        private System.Windows.Forms.TextBox textBoxRegisterPassword;
+        private System.Windows.Forms.TextBox textBoxRegisterUsername;
         private System.Windows.Forms.Label label5;
         private System.Windows.Forms.Label label4;
-        private System.Windows.Forms.TextBox textBox2;
-        private System.Windows.Forms.TextBox textBox1;
-        private System.Windows.Forms.Button loginbtn;
+        private System.Windows.Forms.TextBox textBoxLoginPassword;
+        private System.Windows.Forms.TextBox textBoxLoginUsername;
+        private System.Windows.Forms.Button loginButton;
     }
 }
 

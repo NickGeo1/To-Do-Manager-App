@@ -27,11 +27,11 @@ namespace To_Do_Management_System
 
             InitializeComponent();
 
-            panel1.AutoScroll = true;
+            dataPanel.AutoScroll = true;
             this.FormBorderStyle = FormBorderStyle.FixedDialog;
 
-            label2.Text = _userName + "'s to-do tasks";
-            label2.Location = new Point(this.Width / 2 - label2.Width / 2, label2.Location.Y);
+            usernameLabel.Text = _userName + "'s to-do tasks";
+            usernameLabel.Location = new Point(this.Width / 2 - usernameLabel.Width / 2, usernameLabel.Location.Y);
 
             InitTable();
         }
@@ -41,7 +41,7 @@ namespace To_Do_Management_System
             if (_userData.Count == 0)
             {
                 tableLayoutPanel1.Visible = false;
-                label1.Visible = true;
+                noDataLabel.Visible = true;
             }
 
             //Initial row and columns
@@ -134,7 +134,7 @@ namespace To_Do_Management_System
         private void AddTask(TaskItem task)
         {
             //Make table visible and get style data
-            label1.Visible = false;
+            noDataLabel.Visible = false;
             tableLayoutPanel1.RowCount += 1;
             tableLayoutPanel1.Visible = true;
             int rows = tableLayoutPanel1.RowCount;
@@ -333,7 +333,7 @@ namespace To_Do_Management_System
             if (tableLayoutPanel1.RowCount == 1)
             {
                 tableLayoutPanel1.Visible = false;
-                label1.Visible = true;
+                noDataLabel.Visible = true;
             }
 
             _userData.Remove(_userData.Find(task => task.Id == selectedId));

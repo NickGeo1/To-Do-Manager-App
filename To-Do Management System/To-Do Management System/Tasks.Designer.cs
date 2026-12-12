@@ -30,8 +30,8 @@ namespace To_Do_Management_System
         private void InitializeComponent()
         {
             System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(Tasks));
-            this.panel1 = new System.Windows.Forms.Panel();
-            this.label1 = new System.Windows.Forms.Label();
+            this.dataPanel = new System.Windows.Forms.Panel();
+            this.noDataLabel = new System.Windows.Forms.Label();
             this.tableLayoutPanel1 = new System.Windows.Forms.TableLayoutPanel();
             this.menuStrip1 = new System.Windows.Forms.MenuStrip();
             this.addTodoTaskToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
@@ -39,29 +39,29 @@ namespace To_Do_Management_System
             this.prioriyToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
             this.dateToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
             this.logoutToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
-            this.label2 = new System.Windows.Forms.Label();
-            this.panel1.SuspendLayout();
+            this.usernameLabel = new System.Windows.Forms.Label();
+            this.dataPanel.SuspendLayout();
             this.menuStrip1.SuspendLayout();
             this.SuspendLayout();
             // 
-            // panel1
+            // dataPanel
             // 
-            this.panel1.Controls.Add(this.label1);
-            this.panel1.Controls.Add(this.tableLayoutPanel1);
-            this.panel1.Location = new System.Drawing.Point(0, 30);
-            this.panel1.Name = "panel1";
-            this.panel1.Size = new System.Drawing.Size(964, 492);
-            this.panel1.TabIndex = 4;
+            this.dataPanel.Controls.Add(this.noDataLabel);
+            this.dataPanel.Controls.Add(this.tableLayoutPanel1);
+            this.dataPanel.Location = new System.Drawing.Point(0, 30);
+            this.dataPanel.Name = "dataPanel";
+            this.dataPanel.Size = new System.Drawing.Size(964, 492);
+            this.dataPanel.TabIndex = 4;
             // 
-            // label1
+            // noDataLabel
             // 
-            this.label1.AutoSize = true;
-            this.label1.Font = new System.Drawing.Font("Calibri", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.label1.Location = new System.Drawing.Point(363, 250);
-            this.label1.Name = "label1";
-            this.label1.Size = new System.Drawing.Size(236, 19);
-            this.label1.TabIndex = 6;
-            this.label1.Text = "No tasks found yet! Try to add one!";
+            this.noDataLabel.AutoSize = true;
+            this.noDataLabel.Font = new System.Drawing.Font("Calibri", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.noDataLabel.Location = new System.Drawing.Point(363, 250);
+            this.noDataLabel.Name = "noDataLabel";
+            this.noDataLabel.Size = new System.Drawing.Size(236, 19);
+            this.noDataLabel.TabIndex = 6;
+            this.noDataLabel.Text = "No tasks found yet! Try to add one!";
             // 
             // tableLayoutPanel1
             // 
@@ -72,7 +72,7 @@ namespace To_Do_Management_System
             this.tableLayoutPanel1.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Percent, 19.9992F));
             this.tableLayoutPanel1.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Percent, 20.0032F));
             this.tableLayoutPanel1.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Absolute, 20F));
-            this.tableLayoutPanel1.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Absolute, 32F));
+            this.tableLayoutPanel1.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Absolute, 35F));
             this.tableLayoutPanel1.Cursor = System.Windows.Forms.Cursors.Default;
             this.tableLayoutPanel1.Font = new System.Drawing.Font("Calibri", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.tableLayoutPanel1.ForeColor = System.Drawing.SystemColors.ActiveCaptionText;
@@ -118,7 +118,7 @@ namespace To_Do_Management_System
             // 
             this.prioriyToolStripMenuItem.CheckOnClick = true;
             this.prioriyToolStripMenuItem.Name = "prioriyToolStripMenuItem";
-            this.prioriyToolStripMenuItem.Size = new System.Drawing.Size(124, 24);
+            this.prioriyToolStripMenuItem.Size = new System.Drawing.Size(180, 24);
             this.prioriyToolStripMenuItem.Text = "Priority";
             this.prioriyToolStripMenuItem.Click += new System.EventHandler(this.prioriyToolStripMenuItem_Click_1);
             // 
@@ -126,7 +126,7 @@ namespace To_Do_Management_System
             // 
             this.dateToolStripMenuItem.CheckOnClick = true;
             this.dateToolStripMenuItem.Name = "dateToolStripMenuItem";
-            this.dateToolStripMenuItem.Size = new System.Drawing.Size(124, 24);
+            this.dateToolStripMenuItem.Size = new System.Drawing.Size(180, 24);
             this.dateToolStripMenuItem.Text = "Date";
             this.dateToolStripMenuItem.Click += new System.EventHandler(this.prioriyToolStripMenuItem_Click_1);
             // 
@@ -140,33 +140,33 @@ namespace To_Do_Management_System
             this.logoutToolStripMenuItem.TextDirection = System.Windows.Forms.ToolStripTextDirection.Horizontal;
             this.logoutToolStripMenuItem.Click += new System.EventHandler(this.logoutToolStripMenuItem_Click);
             // 
-            // label2
+            // usernameLabel
             // 
-            this.label2.AutoSize = true;
-            this.label2.Font = new System.Drawing.Font("Calibri", 12F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.label2.Location = new System.Drawing.Point(466, 530);
-            this.label2.Name = "label2";
-            this.label2.Size = new System.Drawing.Size(47, 19);
-            this.label2.TabIndex = 7;
-            this.label2.Text = "name";
+            this.usernameLabel.AutoSize = true;
+            this.usernameLabel.Font = new System.Drawing.Font("Calibri", 12F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.usernameLabel.Location = new System.Drawing.Point(466, 530);
+            this.usernameLabel.Name = "usernameLabel";
+            this.usernameLabel.Size = new System.Drawing.Size(47, 19);
+            this.usernameLabel.TabIndex = 7;
+            this.usernameLabel.Text = "name";
             // 
-            // Form2
+            // Tasks
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
             this.BackColor = System.Drawing.Color.OldLace;
             this.ClientSize = new System.Drawing.Size(964, 558);
-            this.Controls.Add(this.label2);
+            this.Controls.Add(this.usernameLabel);
             this.Controls.Add(this.menuStrip1);
-            this.Controls.Add(this.panel1);
+            this.Controls.Add(this.dataPanel);
             this.Icon = ((System.Drawing.Icon)(resources.GetObject("$this.Icon")));
             this.MaximizeBox = false;
-            this.Name = "Form2";
+            this.Name = "Tasks";
             this.StartPosition = System.Windows.Forms.FormStartPosition.CenterScreen;
             this.Text = "To-Do Manager";
             this.FormClosed += new System.Windows.Forms.FormClosedEventHandler(this.Form2_FormClosed);
-            this.panel1.ResumeLayout(false);
-            this.panel1.PerformLayout();
+            this.dataPanel.ResumeLayout(false);
+            this.dataPanel.PerformLayout();
             this.menuStrip1.ResumeLayout(false);
             this.menuStrip1.PerformLayout();
             this.ResumeLayout(false);
@@ -175,15 +175,15 @@ namespace To_Do_Management_System
         }
 
         #endregion
-        private System.Windows.Forms.Panel panel1;
+        private System.Windows.Forms.Panel dataPanel;
         private System.Windows.Forms.TableLayoutPanel tableLayoutPanel1;
-        private System.Windows.Forms.Label label1;
+        private System.Windows.Forms.Label noDataLabel;
         private System.Windows.Forms.MenuStrip menuStrip1;
         private System.Windows.Forms.ToolStripMenuItem sortByToolStripMenuItem;
         private System.Windows.Forms.ToolStripMenuItem prioriyToolStripMenuItem;
         private System.Windows.Forms.ToolStripMenuItem dateToolStripMenuItem;
         private System.Windows.Forms.ToolStripMenuItem addTodoTaskToolStripMenuItem;
         private System.Windows.Forms.ToolStripMenuItem logoutToolStripMenuItem;
-        private System.Windows.Forms.Label label2;
+        private System.Windows.Forms.Label usernameLabel;
     }
 }

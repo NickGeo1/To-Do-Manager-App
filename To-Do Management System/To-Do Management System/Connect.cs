@@ -17,13 +17,13 @@ namespace To_Do_Management_System
         {
             InitializeComponent();
             this.FormBorderStyle = FormBorderStyle.FixedDialog;
-            this.panel1.Visible = false;
+            this.loginPanel.Visible = false;
         }
 
         private void button2_Click(object sender, EventArgs e)
         {
 
-            string connectionString = DbConnectionHelper.GetConnectionString(textBox8.Text, textBox7.Text, textBox6.Text);
+            string connectionString = DbConnectionHelper.GetConnectionString(textBoxDbServer.Text, textBoxDbUsername.Text, textBoxDbPassword.Text);
             var result = DbConnectionHelper.TestConnection(connectionString);
 
             if (!result.connected)
@@ -37,18 +37,18 @@ namespace To_Do_Management_System
 
             _authService = new AuthService(userRepository, _taskRepository);
 
-            this.panel1.Visible = true;
+            this.loginPanel.Visible = true;
         }
 
         private void loginbtn_Click_1(object sender, EventArgs e)
         {
-            if (string.IsNullOrWhiteSpace(textBox1.Text) || string.IsNullOrEmpty(textBox2.Text))
+            if (string.IsNullOrWhiteSpace(textBoxLoginUsername.Text) || string.IsNullOrEmpty(textBoxLoginPassword.Text))
             {
                 MessageBox.Show("Please provide all the required information");
                 return;
             }
 
-            User user = new User(textBox1.Text, textBox2.Text);
+            User user = new User(textBoxLoginUsername.Text, textBoxLoginPassword.Text);
 
             var result = _authService.Login(user);
 
@@ -66,13 +66,13 @@ namespace To_Do_Management_System
 
         private void button1_Click_1(object sender, EventArgs e)
         {
-            if (string.IsNullOrWhiteSpace(textBox4.Text) || string.IsNullOrEmpty(textBox3.Text) || string.IsNullOrEmpty(textBox5.Text))
+            if (string.IsNullOrWhiteSpace(textBoxRegisterUsername.Text) || string.IsNullOrEmpty(textBoxRegisterPassword.Text) || string.IsNullOrEmpty(textBoxRegisterPassword2.Text))
             {
                 MessageBox.Show("Please provide all the required information");
                 return;
             }
 
-            var result = _authService.Register(textBox4.Text, textBox3.Text, textBox5.Text);
+            var result = _authService.Register(textBoxRegisterUsername.Text, textBoxRegisterPassword.Text, textBoxRegisterPassword2.Text);
 
             if (!result.success)
                 MessageBox.Show("Error During register process: " + result.message);
@@ -82,7 +82,7 @@ namespace To_Do_Management_System
 
         private void Todo_App_VisibleChanged(object sender, EventArgs e)
         {
-            textBox2.Text = "";
+            textBoxLoginPassword.Text = "";
         }
     }
 
