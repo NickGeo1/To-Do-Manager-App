@@ -36,7 +36,7 @@ The features of the current version of the application consist of:
 8. As **Default Target Schema** choose **tododb**
 9. Hit **Start Import** button at the botom right.
 
-10. To test if data were successfully imported go to **tododb -> Tables -> Right click on tasks/users -> Select Rows - Limit 1000**
+10. To test if data were successfully imported go to **tododb -> Tables -> Right click on tasks/users -> Select Rows - Limit 1000** (all passwords are ``123``)
 11. Run the application at ``To-Do App\To-Do Management System\To-Do Management System.exe``
 12. Import your database connection details and hit **Connect**
 13. Enjoy!
