@@ -13,7 +13,7 @@ Users are also able to change the status of the task from **Pending** to **Compl
 
 ## Features
 
-The application supports **Login** and **Register** system and stores the tasks in a local **MySQL database**.<br> 
+The application supports **Login** and **Register** system and stores the tasks in a local **MySQL database**. The user password is stored in **encrypted** form (salted + hashed) using a **SHA256** algorithm.<br> 
 The features of the current version of the application consist of:
 1. Adding a new task
 2. Deleting a current task
