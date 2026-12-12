@@ -5,6 +5,7 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 using To_Do_Management_System.Entities;
+using To_Do_Management_System.Utilities;
 
 namespace To_Do_Management_System.Repositories
 {
@@ -22,60 +23,56 @@ namespace To_Do_Management_System.Repositories
             using (MySqlConnection conn = new MySqlConnection(_connectionString))
             {
                 conn.Open();
-                string query = "SELECT COUNT(username) from users where username = @un and password = @pw";
 
-                MySqlCommand cmd1 = new MySqlCommand(query, conn);
+                string query = "SELECT hashedpassword,salt from users where username = @un";
 
-                cmd1.Parameters.AddWithValue("@un", user.Username);
-                cmd1.Parameters.AddWithValue("@pw", user.Password);
+                MySqlCommand cmd = new MySqlCommand(query, conn);
 
-                int count = Convert.ToInt32(cmd1.ExecuteScalar());
+                cmd.Parameters.AddWithValue("@un", user.Username);
 
-                return count == 1;
-            }
+                MySqlDataReader reader = cmd.ExecuteReader();
 
-        }
+                if (!reader.Read())
+                    return false;
 
-        public bool UsernameExists(string userName)
-        {
-            using (MySqlConnection conn = new MySqlConnection(_connectionString))
-            {
-                conn.Open();
-                string query = "SELECT COUNT(username) from users where username = @un";
+                string storedHashedPassword = reader[0].ToString();
+                string storedSalt = reader[1].ToString();
 
-                MySqlCommand cmd1 = new MySqlCommand(query, conn);
+                string hashedGivenPassword = PasswordHasher.GenerateHash(user.Password, storedSalt);
 
-                cmd1.Parameters.AddWithValue("@un", userName);
-
-                int count = Convert.ToInt32(cmd1.ExecuteScalar());
-
-                return count == 1;
+                return storedHashedPassword.Equals(hashedGivenPassword);
             }
 
         }
 
         public bool AddUser(User user)
-        {          
-            if (UsernameExists(user.Username))
-                return false;
-
+        {       
             using (MySqlConnection conn = new MySqlConnection(_connectionString))
             {
                 conn.Open();
-                //If user does not exist add user to db
-                string query = "INSERT INTO users (username, password) VALUES (@un, @pw)";
 
-                MySqlCommand cmd2 = new MySqlCommand(query, conn);
+                string query = "INSERT INTO users (username, hashedpassword, salt) VALUES (@un, @pw, @slt)";
 
-                cmd2.Parameters.AddWithValue("@un", user.Username);
-                cmd2.Parameters.AddWithValue("@pw", user.Password);
+                var passwordInfo = PasswordHasher.GenerateNewHash(user.Password);
 
-                cmd2.ExecuteNonQuery();
+                MySqlCommand cmd = new MySqlCommand(query, conn);
 
-                return true;
+                cmd.Parameters.AddWithValue("@un", user.Username);
+                cmd.Parameters.AddWithValue("@pw", passwordInfo.hash);
+                cmd.Parameters.AddWithValue("@slt", passwordInfo.salt);
+
+                try
+                {
+                    // Throws exception if an existing username (PK) is inserted
+                    cmd.ExecuteNonQuery();
+                    return true;
+                }
+                catch (MySqlException ex)
+                {
+                    return false;
+                }
 
             }
         }
-        
     }
 }

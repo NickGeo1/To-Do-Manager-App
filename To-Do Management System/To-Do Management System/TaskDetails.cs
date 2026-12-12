@@ -16,17 +16,17 @@ namespace To_Do_Management_System
         private string _userName;
         private List<TaskItem> _userData;
 
-        public TaskDetails(string modId, string _userName, List<TaskItem> _userData, TaskRepository _taskRepository)
+        public TaskDetails(string modId, string userName, List<TaskItem> userData, TaskRepository taskRepository)
         {
             InitializeComponent();
 
             this.FormBorderStyle = FormBorderStyle.FixedDialog;
             dateTimePicker1.MinDate = DateTime.Today;
 
-            this._userName = _userName;
-            this._userData = _userData;
+            this._userName = userName;
+            this._userData = userData;
 
-            this._taskRepository = _taskRepository;
+            this._taskRepository = taskRepository;
 
             if (!modId.Equals(""))
             {
@@ -37,7 +37,7 @@ namespace To_Do_Management_System
                 richTextBox1.Text = this._modTask.Desc;
                 numericUpDown1.Value = decimal.Parse(this._modTask.Priority);
                 DateTime date = DateTime.ParseExact(this._modTask.Deadline, "MM/dd/yyyy", CultureInfo.InvariantCulture);
-                DateTime today = DateTime.ParseExact(DateTime.Today.ToString("MM/dd/yyyy"), "MM/dd/yyyy", CultureInfo.InvariantCulture);
+                DateTime today = DateTime.ParseExact(DateTime.Today.ToString("MM/dd/yyyy", CultureInfo.InvariantCulture), "MM/dd/yyyy", CultureInfo.InvariantCulture);
                 dateTimePicker1.Value = date < today ?  today : date;
             }
         }
@@ -47,7 +47,13 @@ namespace To_Do_Management_System
             string taskTitle = textBox1.Text;
             string taskDesc = richTextBox1.Text;
             string taskPriority = numericUpDown1.Value.ToString();
-            string taskDeadline = dateTimePicker1.Value.ToString("MM/dd/yyyy");
+            string taskDeadline = dateTimePicker1.Value.ToString("MM/dd/yyyy", CultureInfo.InvariantCulture);
+
+            if (string.IsNullOrWhiteSpace(taskTitle))
+            {
+                MessageBox.Show("Please provide a title");
+                return;
+            }
 
             if(this._modTask != null)
             {

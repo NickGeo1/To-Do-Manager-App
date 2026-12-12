@@ -341,6 +341,7 @@ namespace To_Do_Management_System
             this.Name = "Todo_App";
             this.StartPosition = System.Windows.Forms.FormStartPosition.CenterScreen;
             this.Text = "To-Do Manager";
+            this.VisibleChanged += new System.EventHandler(this.Todo_App_VisibleChanged);
             this.panel1.ResumeLayout(false);
             this.panel1.PerformLayout();
             this.ResumeLayout(false);

@@ -16,18 +16,14 @@ namespace To_Do_Management_System
         private readonly TaskRepository _taskRepository;
 
         private List<TaskItem> _userData;
-        private List<TaskItem> _sortedUserData;
         private string _userName;
         private bool _allowClose = true;
 
-        public Tasks(List<TaskItem> _userData, string _userName, TaskRepository _taskRepository)
+        public Tasks(List<TaskItem> userData, string userName, TaskRepository taskRepository)
         {
-            this._userData = _userData;
-            this._sortedUserData = _userData.Select(task => new TaskItem(task.Id, task.Pending, task.Title, task.Desc, task.Priority, task.Deadline)).ToList();
-
-            this._userName = _userName;
-
-            this._taskRepository = _taskRepository;
+            this._userData = userData.OrderBy(task => int.Parse(task.Id)).ToList();
+            this._userName = userName;
+            this._taskRepository = taskRepository;
 
             InitializeComponent();
 
@@ -287,7 +283,6 @@ namespace To_Do_Management_System
             ((Label)sender).Text = newText;
             ((Label)sender).ForeColor = newColor;
 
-            _sortedUserData.Find(task => task.Id == selectedId).Pending = newText;
             _userData.Find(task => task.Id == selectedId).Pending = newText;
            
         }
@@ -341,7 +336,6 @@ namespace To_Do_Management_System
                 label1.Visible = true;
             }
 
-            _sortedUserData.Remove(_sortedUserData.Find(task => task.Id == selectedId));
             _userData.Remove(_userData.Find(task => task.Id == selectedId));
 
             this.Show();
@@ -375,20 +369,20 @@ namespace To_Do_Management_System
             if (sortBy.Equals("Priority") && ((ToolStripMenuItem)sender).Checked)
             {
                 dateToolStripMenuItem.Checked = false;
-                _sortedUserData = _sortedUserData.OrderBy(task => int.Parse(task.Priority)).ToList();
+                _userData = _userData.OrderBy(task => int.Parse(task.Priority)).ToList();
             }
             else if(sortBy.Equals("Priority") && !((ToolStripMenuItem)sender).Checked)
             {
-                _sortedUserData = _userData.Select(task => new TaskItem(task.Id, task.Pending, task.Title, task.Desc, task.Priority, task.Deadline)).ToList();
+                _userData = _userData.OrderBy(task => int.Parse(task.Id)).ToList();
             }
             else if(sortBy.Equals("Date") && ((ToolStripMenuItem)sender).Checked)
             {
                 prioriyToolStripMenuItem.Checked = false;
-                _sortedUserData = _sortedUserData.OrderBy(task => DateTime.ParseExact(task.Deadline, "MM/dd/yyyy", CultureInfo.InvariantCulture)).ToList();
+                _userData = _userData.OrderBy(task => DateTime.ParseExact(task.Deadline, "MM/dd/yyyy", CultureInfo.InvariantCulture)).ToList();
             }
             else if(sortBy.Equals("Date") && !((ToolStripMenuItem)sender).Checked)
             {
-                _sortedUserData = _userData.Select(task => new TaskItem(task.Id, task.Pending, task.Title, task.Desc, task.Priority, task.Deadline)).ToList();
+                _userData = _userData.OrderBy(task => int.Parse(task.Id)).ToList();
             }
           
             //Remove old and add new sorted text with correct format
@@ -398,26 +392,26 @@ namespace To_Do_Management_System
                 for (int col = 0; col <= dataTable.ColumnCount - 1; col++)
                 {
                     Control ctrl = dataTable.GetControlFromPosition(col, row);
-                    ctrl.Tag = _sortedUserData[row - 1].Id;
+                    ctrl.Tag = _userData[row - 1].Id;
 
                     switch (col)
                     {
                         case 0:
-                            ctrl.Text = _sortedUserData[row - 1].Pending;
+                            ctrl.Text = _userData[row - 1].Pending;
                             ctrl.ForeColor = ctrl.Text.Equals("Pending") ? Color.DarkOrange : Color.Green;
                             break;
                         case 1:
-                            ctrl.Text = _sortedUserData[row - 1].Title;
+                            ctrl.Text = _userData[row - 1].Title;
                             break;
                         case 2:
-                            ctrl.Text = _sortedUserData[row - 1].Desc;
+                            ctrl.Text = _userData[row - 1].Desc;
                             break;
                         case 3:
-                            ctrl.Text = _sortedUserData[row - 1].Priority;
-                            ctrl.ForeColor = ReturnPriorityColor(int.Parse(_sortedUserData[row - 1].Priority));
+                            ctrl.Text = _userData[row - 1].Priority;
+                            ctrl.ForeColor = ReturnPriorityColor(int.Parse(_userData[row - 1].Priority));
                             break;
                         case 4:
-                            ctrl.Text = _sortedUserData[row - 1].Deadline;
+                            ctrl.Text = _userData[row - 1].Deadline;
                             break;
                     }   
                 }

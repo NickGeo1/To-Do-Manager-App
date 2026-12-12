@@ -79,6 +79,11 @@ namespace To_Do_Management_System
             else
                 MessageBox.Show(result.message);
         }
+
+        private void Todo_App_VisibleChanged(object sender, EventArgs e)
+        {
+            textBox2.Text = "";
+        }
     }
 
 }
