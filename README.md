@@ -23,7 +23,7 @@ The features of the current version of the application consist of:
 
 ## Installation
 1. Download **MySQL Installer**, setup and install **MySQL Server** and **MySQL Workbench** if you don't already have them, [here](https://dev.mysql.com/downloads/installer/) (you may prefer to choose full installation).
-3. Download **To-Do-App.zip** from the latest [Release version](https://github.com/NickGeo1/To-Do-Manager-App/releases/tag/v1.0.0).
+3. Download **To-Do-App.zip** from the latest [Release version](https://github.com/NickGeo1/To-Do-Manager-App/releases/tag/v1.1.0).
 4. Open ``To-Do App\db\tododb.mwb`` file in **MySQL Workbench**. You will notice the database structure.
 5. At the toolbar located at the top of the window, navigate to **Database -> Forward Engineer** and hit **Next** to all steps.
    
